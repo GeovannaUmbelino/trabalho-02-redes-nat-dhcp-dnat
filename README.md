@@ -1,8 +1,4 @@
-# Trabalho 02 — Gateway FreeBSD: NAT, DHCP, DNAT e Firewall ICMP
-
-**Disciplina:** Fundamentos de Redes de Computadores — UnB Gama
-**Professor:** Tiago Alves
-**Tema:** Camada de Rede — NAT + DHCP + DNAT
+# Trabalho 02 — Gateway FreeBSD: NAT, DHCP, DNAT e Firewall
 
 Este documento descreve o roteador implantado, como reproduzi-lo, como validá-lo e quais são suas limitações.
 
