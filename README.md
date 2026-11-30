@@ -193,7 +193,7 @@ Para trocar o equipamento do DNAT, altere só a variável `dnat_host` (e a reser
  
 ## 5. Como implementar
  
-Os scripts de automação foram usados apenas em uma etapa inicial, para ganhar tempo no dia do laboratório; as configurações posteriores, feitas durante os testes no laboratório, foram realizadas manualmente. Também tínhamos o plano B de fazer toda a configuração manualmente, caso a automação não funcionasse. Durante a apresentação, foram feitas modificações a pedido do professor, para fins de teste e apresentação.
+Os scripts de automação foram usados apenas em uma etapa inicial, para ganhar tempo no dia do laboratório, as configurações posteriores, feitas durante os testes no laboratório, foram realizadas manualmente. Também tínhamos o plano B de fazer toda a configuração manualmente, caso a automação não funcionasse. Durante a apresentação, foram feitas modificações a pedido do professor, para fins de teste e apresentação.
  
 ### 5.1 Preparação (antes do laboratório, com Internet)
  
