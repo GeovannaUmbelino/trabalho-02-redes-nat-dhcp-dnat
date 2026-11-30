@@ -1,0 +1,50 @@
+  146 service isc-dhcpd restart 
+  147 nano /usr/local/etc/dhcpd.conf
+  148 service isc-dhcpd stop
+  149 rm -f /var/db/dhcpd/dhcpd.leases*
+  150 touch /var/db/dhcpd/dhcpd.leases
+  151 service isc-dhcpd start 
+  152 tail -f /var/log/messages
+  153 nano /usr/local/etc/dhcpd.conf
+  154 service isc-dhcpd stop
+  155 kiall -9 dhcpd 2>/dev/null
+  156 killall -9 dhcpd 2>/dev/null
+  157 rm -f /var/db/dhcpd/dhcpd.leases*
+  158 touch /var/db/dhcpd/dhcpd.leases
+  159 service isc-dhcpd start
+  160 tail -f /var/log/messages
+  161 clear
+  162 cat /usr/local/etc/dhcp.conf
+  163 cat /usr/local/etc/dhcpd.conf
+  164 cat /etc/rc.conf
+  165 cat /etc/pf.conf
+  166 nano /etc/rc.conf
+  167 nano /etc/pf.conf
+  168 clear
+  169 grep dhcpd /etc/rc.conf 
+  170 service isc-dhcpd status || pgrep dhcpd 
+  171 service isc-dhcpd restart ; tail -50 /var/log/messages 
+  172 pfctl -nf /etc/pf.conf 
+  173 sysctl net.inet.ip.forwarding
+  174 tcpdump -ni re0 -vv 'udp port 67 or udp port 68'
+  175 sudo sysctl -w net.ipv4.ip_foward=1
+  176 sysctl -w net.ipv4.ip_foward=1
+  177 sysctl -w net.ipv4.ip_forward=1
+  178 sysctl -w net.ipv4.ip.forward=1
+  179 sysctl -w net.inet.ip.forwarding=1
+  180 nano /etc/pf.conf
+  181 sudo pfctl -f /etc/pf.conf 
+  182 pfctl -f /etc/pf.conf
+  183 pfctl -e
+  184 ifconfig ue0
+  185 netstat -rn -f inet 
+  186 ping -c 3 8.8.8.8
+  187 dhclient ue0
+  188 pfctl -f /etc/pf.conf
+  189 route add default 192.168.133.1
+  190 nano /etc/pf.conf
+  191 ping -c 3 8.8.8.8
+  192 nano /usr/local/etc/dhcpd.conf
+  193 nano /etc/pf.conf
+  194 pfctl -nf /etc/pf.conf
+  195 history 50

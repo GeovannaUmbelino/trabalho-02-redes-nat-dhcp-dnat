@@ -1,18 +1,19 @@
-# /usr/local/etc/dhcpd.conf - gerado por trabalho02-gateway
-option domain-name-servers @DNS_SERVER@;
+authoritative;
 default-lease-time 600;
 max-lease-time 7200;
-authoritative;
-log-facility local7;      # vai para /var/log/dhcpd.log (ver scripts/30-dhcp.sh)
+option domain-name-servers @DNS_SERVER@;
+log-facility local7;
 
-subnet @LAN_NET_ADDR@ netmask @LAN_MASK@ {
-  option routers @LAN_GW_IP@;
-  option subnet-mask @LAN_MASK@;
+subnet @LAN_NETADDR@ netmask @LAN_MASK@ {
   range @DHCP_RANGE_START@ @DHCP_RANGE_END@;
-
-  # Reserva: esta maquina recebe SEMPRE o mesmo IP
-  host @STATIC_HOST_NAME@ {
-    hardware ethernet @STATIC_HOST_MAC@;
-    fixed-address @STATIC_HOST_IP@;
-  }
+  option routers @LAN_IP@;
+  option subnet-mask @LAN_MASK@;
+  option broadcast-address @LAN_BROADCAST@;
 }
+
+# BEGIN-RESERVA
+host @STATIC_HOST_NAME@ {
+  hardware ethernet @STATIC_HOST_MAC@;
+  fixed-address @STATIC_HOST_IP@;
+}
+# END-RESERVA
