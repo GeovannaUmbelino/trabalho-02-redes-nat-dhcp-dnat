@@ -55,7 +55,7 @@ PC da WAN ----------<WAN> [ue0] ============== [re0] <LAN>--------- Cliente
  
 ```text
 trabalho-02-redes-nat-dhcp-dnat/
-├── LEIAME_FINAL.md            # este documento
+├── README.md            # este documento
 ├── config.sh                  # valores padrão e forçamento manual
 ├── lib/common.sh              # funções comuns dos scripts
 ├── scripts/
