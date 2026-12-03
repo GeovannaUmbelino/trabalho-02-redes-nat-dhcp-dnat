@@ -23,7 +23,7 @@ As seções 1 a 11 descrevem a **configuração de referência**, a que os scrip
 | Sistema operacional | **FreeBSD puro** (versão: FreeBSD 15.1-RELEASE, amd64, instalado a partir da imagem `FreeBSD-15.1-RELEASE-amd64-dvd1.iso`), em hardware real. Não é pfSense, OPNsense nem outra derivação com pacote de gateway pronto |
 | Hardware | Notebook com duas interfaces Ethernet: `ue0` (USB, WAN) e `re0` (RJ45 interna, LAN) |
 | Rede de acesso (WAN) | `192.168.X.0/24`, gateway `192.168.X.1`; `ue0` obtém IP por DHCP |
-| Rede LAN | `10.10.0.0/16` (faixa privada RFC 1918), gateway `10.10.0.1` |
+| Rede LAN | `10.10.0.0/16`, gateway `10.10.0.1` |
 | NAT | `10.10.0.0/16` → IP da `ue0` (`pf`) |
 | DHCP | ISC DHCP 4.4 em `re0`; faixa dinâmica `10.10.1.1`–`10.10.1.254` |
 | DNS entregue aos clientes | `164.41.101.4` (um dos servidores informados pelo professor) |
@@ -530,12 +530,12 @@ Para o DHCP e o PF, restaura `/etc/pf.conf` e `/usr/local/etc/dhcpd.conf` dos ba
 - Somente IPv4.
 - NAT muitos-para-um: toda a LAN compartilha o IP da WAN.
 - Exige hardware real com ao menos duas interfaces de rede. O enunciado não admite implantação em ambiente virtualizado.
-- O bloqueio de ping cobre o echo-request ICMP originado na LAN com destino fora de `10.10.0.0/16`; outros tipos de ICMP não são bloqueados. Por isso, ping da LAN ao IP da WAN do próprio notebook também é bloqueado.
+- O bloqueio de ping cobre o echo-request ICMP originado na LAN com destino fora de `10.10.0.0/16`, outros tipos de ICMP não são bloqueados. Por isso, ping da LAN ao IP da WAN do próprio notebook também é bloqueado.
 - A entrada pela WAN é bloqueada por padrão, exceto DHCP, ping ao roteador e o DNAT (TCP 80 → `10.10.0.100:8080`). Esse destino também fica acessível diretamente na porta 8080 por quem tiver rota para a LAN.
-- O DNAT atende um único equipamento (`dnat_host`); o servidor TCP precisa estar rodando na porta 8080 dele.
+- O DNAT atende um único equipamento (`dnat_host`), o servidor TCP precisa estar rodando na porta 8080 dele.
 - O servidor DHCP (`isc-dhcp44-server`) precisa estar instalado antes do laboratório.
 - A faixa dinâmica tem 254 endereços (`10.10.1.1`–`10.10.1.254`), embora a LAN seja /16.
-- O IP da WAN vem por DHCP; se mudar, o NAT acompanha (`($wan_if)`), mas o `telnet` deve usar o IP atual.
+- O IP da WAN vem por DHCP, se mudar, o NAT acompanha (`($wan_if)`), mas o `telnet` deve usar o IP atual.
 - Os scripts regeneram os arquivos de configuração; edições manuais podem ser sobrescritas pela próxima execução automática.
 ## 12. Estado dos arquivos após a apresentação (`arquivos_atuais/`)
  
@@ -544,7 +544,7 @@ Durante a verificação, o professor pediu testes e alterações, e os arquivos 
 | Arquivo | Estado registrado |
 |---|---|
 | `rc.conf` | Igual à referência em função: `re0` em `10.10.0.1/16`, `ue0` por DHCP, `gateway_enable`, `pf_enable`, `dhcpd_enable`, `dhcpd_ifaces="re0"`. Mantém linhas comentadas de tentativas antigas (`#inconfig_re0`, `#getaway_enable`, `#defaulrouter`), que o FreeBSD ignora |
-| `dhcpd.conf` | Rede `10.10.0.0/16`, faixa `10.10.1.1`–`10.10.1.254`, DNS `164.41.101.4`, `ping-check false`; bloco da reserva **comentado** |
+| `dhcpd.conf` | Rede `10.10.0.0/16`, faixa `10.10.1.1`–`10.10.1.254`, DNS `164.41.101.4`, `ping-check false`, bloco da reserva **comentado** |
 | `pf.conf` | NAT na `ue0`, DNAT para uma tabela de hosts, regra de bloqueio de ping **comentada** |
 | `comandossv.txt` | Histórico da sessão: reinícios do DHCP, limpeza de leases, edições, validações do PF e diagnósticos |
  
@@ -558,11 +558,7 @@ Durante a verificação, o professor pediu testes e alterações, e os arquivos 
 | Ping da LAN para fora | bloqueado (`block in quick on re0 ...`) | regra comentada, portanto **inativa** |
 | `rc.conf` | sem linhas comentadas | linhas antigas comentadas (sem efeito) |
  
-### Observações sobre o estado registrado
- 
-- **Tabela `<dnat_hosts>`:** contém `10.10.15` no lugar de `10.10.1.5`. Esse valor não é um IP válido no formato `10.10.1.x` e provavelmente é erro de digitação feito durante a edição ao vivo; o PF pode rejeitar o arquivo ao validar com `pfctl -nf`.
-- **Reserva e ping:** como o bloco `host` e a regra de bloqueio de ICMP estão comentados, esse estado não demonstra a reserva por MAC nem o bloqueio de ping. Essas demonstrações valem para a configuração de referência.
-- **Testes:** no estado após a apresentação, o cliente recebe um IP dinâmico `10.10.1.x`, e o DNAT é testado nesse endereço. Fora isso, a sequência da seção 7 é a mesma.
+
 ### Voltar à configuração de referência
  
 ```sh
